@@ -1875,9 +1875,7 @@
              return JSONResponse({"ok": False, "error": "builder or admin only"}, 403)
          spec, err = _agent_spec_from_body(body)
          if err:
--            return JSONResponse({"ok": False, "error": err}, 400)
-+          return JSONResponse({"ok": False, "error": html.escape(err)}, 400)
-+          
+             return JSONResponse({"ok": False, "error": err}, 400)
          agent_scope = "/".join(p.scope.split("/")[:2]) or p.scope
          try:
              runtime.upsert_agent(spec, scope=agent_scope)
@@ -1909,7 +1907,9 @@
              return JSONResponse({"ok": False, "error": f"no such agent '{name}'"}, 404)
          spec, err = _agent_spec_from_body(body)
          if err:
-             return JSONResponse({"ok": False, "error": err}, 400)
+-            return JSONResponse({"ok": False, "error": err}, 400)
++          return JSONResponse({"ok": False, "error": html.escape(err)}, 400)
++          
          try:
              runtime.upsert_agent(spec, scope=agent_scope)
          except RuntimeError as e:
